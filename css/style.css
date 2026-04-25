@@ -408,10 +408,11 @@ body {
   80% { transform: translateY(-12px); }
 }
 .dock-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
   pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
 }
 .dock-indicator {
   width: 4px;
@@ -488,6 +489,7 @@ body {
 }
 .launchpad-app:hover { background: rgba(255,255,255,0.15); }
 .launchpad-app img { width: 64px; height: 64px; border-radius: 16px; }
+.launchpad-app svg.dock-icon { width: 64px; height: 64px; border-radius: 14px; }
 .launchpad-app span { color: #fff; font-size: 12px; margin-top: 6px; }
 
 /* ================================================================
