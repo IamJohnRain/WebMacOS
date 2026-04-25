@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>macOS Web</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ========== BOOT SCREEN ========== -->
+<div id="boot-screen">
+  <div class="boot-content">
+    <svg class="boot-logo" viewBox="0 0 24 24" width="80" height="80">
+      <path fill="#fff" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+    </svg>
+    <div class="boot-progress-bar">
+      <div class="boot-progress-fill"></div>
+    </div>
+    <div class="boot-loading-text">Starting up...</div>
+  </div>
+</div>
+
+<!-- ========== DESKTOP ========== -->
+<div id="desktop">
+  <!-- Desktop Icons -->
+  <div class="desktop-icon" data-app="finder" ondblclick="openApp('finder')">
+    <div class="desktop-icon-img"><svg viewBox="0 0 24 24" width="48" height="48"><path fill="#5B9EF5" d="M2 5v14c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2h-8l-2-2H4c-1.1 0-2 .9-2 2z"/><path fill="#A8C8FA" d="M2 9h20v9c0 .55-.45 1-1 1H3c-.55 0-1-.45-1-1V9z"/></svg></div>
+    <span>Macintosh HD</span>
+  </div>
+  <div class="desktop-icon" data-app="notes" ondblclick="openApp('notes')">
+    <div class="desktop-icon-img"><svg viewBox="0 0 24 24" width="48" height="48"><rect x="3" y="3" width="18" height="18" rx="2" fill="#F7DC6F"/><rect x="6" y="7" width="12" height="1.5" rx=".5" fill="#B7950B"/><rect x="6" y="10" width="10" height="1.5" rx=".5" fill="#B7950B"/><rect x="6" y="13" width="8" height="1.5" rx=".5" fill="#B7950B"/></svg></div>
+    <span>Notes</span>
+  </div>
+  <div class="desktop-icon" data-app="safari" ondblclick="openApp('safari')">
+    <div class="desktop-icon-img"><svg viewBox="0 0 24 24" width="48" height="48"><circle cx="12" cy="12" r="9" fill="url(#safariGrad)"/><circle cx="12" cy="12" r="5.5" fill="#fff"/><circle cx="12" cy="12" r="5.5" fill="url(#safariInner)"/><line x1="12" y1="3" x2="12" y2="6.5" stroke="#fff" stroke-width="1.2"/><line x1="12" y1="17.5" x2="12" y2="21" stroke="#fff" stroke-width="1.2"/><line x1="3" y1="12" x2="6.5" y2="12" stroke="#fff" stroke-width="1.2"/><line x1="17.5" y1="12" x2="21" y2="12" stroke="#fff" stroke-width="1.2"/><line x1="5.6" y1="5.6" x2="8.1" y2="8.1" stroke="#fff" stroke-width="1.2"/><line x1="15.9" y1="15.9" x2="18.4" y2="18.4" stroke="#fff" stroke-width="1.2"/><line x1="18.4" y1="5.6" x2="15.9" y2="8.1" stroke="#fff" stroke-width="1.2"/><line x1="8.1" y1="15.9" x2="5.6" y2="18.4" stroke="#fff" stroke-width="1.2"/><circle cx="12" cy="4.5" r="1" fill="#FF3B30"/><circle cx="12" cy="19.5" r="1" fill="#34C759"/><defs><linearGradient id="safariGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E9EFF"/><stop offset="1" stop-color="#0066FF"/></linearGradient><linearGradient id="safariInner" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8F0FE"/><stop offset="1" stop-color="#B8D4FE"/></linearGradient></defs></svg></div>
+    <span>Safari</span>
+  </div>
+  <div class="desktop-icon" data-app="calculator" ondblclick="openApp('calculator')">
+    <div class="desktop-icon-img"><svg viewBox="0 0 24 24" width="48" height="48"><rect x="3" y="3" width="18" height="18" rx="3" fill="#505050"/><rect x="5" y="5" width="14" height="3" rx="1" fill="#333"/><rect x="5" y="10" width="3" height="2.5" rx=".5" fill="#FF9F0A"/><rect x="8.67" y="10" width="3" height="2.5" rx=".5" fill="#636366"/><rect x="12.33" y="10" width="3" height="2.5" rx=".5" fill="#636366"/><rect x="16" y="10" width="3" height="2.5" rx=".5" fill="#636366"/><rect x="5" y="13.17" width="3" height="2.5" rx=".5" fill="#636366"/><rect x="8.67" y="13.17" width="3" height="2.5" rx=".5" fill="#636366"/><rect x="12.33" y="13.17" width="3" height="2.5" rx=".5" fill="#636366"/><rect x="16" y="13.17" width="3" height="2.5" rx=".5" fill="#636366"/><rect x="5" y="16.33" width="3" height="2.5" rx=".5" fill="#636366"/><rect x="8.67" y="16.33" width="3" height="2.5" rx=".5" fill="#636366"/><rect x="12.33" y="16.33" width="3" height="2.5" rx=".5" fill="#636366"/><rect x="16" y="16.33" width="3" height="2.5" rx=".5" fill="#007AFF"/></svg></div>
+    <span>Calculator</span>
+  </div>
+  <div class="desktop-icon" data-app="terminal" ondblclick="openApp('terminal')">
+    <div class="desktop-icon-img"><svg viewBox="0 0 24 24" width="48" height="48"><rect x="3" y="4" width="18" height="16" rx="2" fill="#1E1E1E"/><rect x="3" y="4" width="18" height="3" rx="2" fill="#2D2D2D"/><circle cx="6" cy="5.5" r=".8" fill="#FF5F57"/><circle cx="8.5" cy="5.5" r=".8" fill="#FEBC2E"/><circle cx="11" cy="5.5" r=".8" fill="#28C840"/><text x="6" y="15" fill="#0F0" font-size="11" font-family="monospace">~ $ _</text></svg></div>
+    <span>Terminal</span>
+  </div>
+  <div class="desktop-icon" data-app="trash">
+    <div class="desktop-icon-img" id="trash-icon">
+      <svg viewBox="0 0 24 24" width="48" height="48" class="trash-empty-svg">
+        <path fill="#8E8E93" d="M9 3h6l1 2h5v2H3V5h5l1-2zm-5 6h16l-1.3 11.1c-.13 1.1-1.06 1.9-2.17 1.9H7.47c-1.11 0-2.04-.8-2.17-1.9L4 9z"/>
+      </svg>
+    </div>
+    <span>Trash</span>
+  </div>
+
+  <!-- Windows Container -->
+  <div id="windows-container"></div>
+</div>
+
+<!-- ========== MENU BAR ========== -->
+<div id="menubar">
+  <div class="menubar-left">
+    <button class="apple-btn" id="apple-menu-btn">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+    </button>
+    <span class="menubar-app-name" id="menubar-app-name">Finder</span>
+    <span class="menubar-menu" data-menu="file">File</span>
+    <span class="menubar-menu" data-menu="edit">Edit</span>
+    <span class="menubar-menu" data-menu="view">View</span>
+    <span class="menubar-menu" data-menu="go">Go</span>
+    <span class="menubar-menu" data-menu="window">Window</span>
+    <span class="menubar-menu" data-menu="help">Help</span>
+  </div>
+  <div class="menubar-right">
+    <span class="menubar-status-icon" title="Battery">🔋 100%</span>
+    <span class="menubar-status-icon" title="WiFi">📶</span>
+    <span class="menubar-status-icon control-center-trigger" title="Control Center" id="control-center-btn">⬡</span>
+    <span class="menubar-status-icon" id="siri-trigger" title="Siri">⌘</span>
+    <span class="menubar-status-icon" id="menubar-date">Sat Apr 25</span>
+    <span class="menubar-status-icon" id="menubar-time">8:13 PM</span>
+    <span class="menubar-status-icon" id="notification-btn" title="Notification Center">⏲</span>
+  </div>
+</div>
+
+<!-- ========== DOCK ========== -->
+<div id="dock-container">
+  <div id="dock">
+    <div class="dock-item" data-app="finder" title="Finder" onclick="openApp('finder')">
+      <img class="dock-icon" src="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%235B9EF5' d='M2 5v14c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2h-8l-2-2H4c-1.1 0-2 .9-2 2z'/%3E%3Cpath fill='%23A8C8FA' d='M2 9h20v9c0 .55-.45 1-1 1H3c-.55 0-1-.45-1-1V9z'/%3E%3C/svg%3E">
+      <div class="dock-indicator"></div>
+    </div>
+    <div class="dock-item" data-app="safari" title="Safari" onclick="openApp('safari')">
+      <img class="dock-icon" src="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='12' cy='12' r='9' fill='%230066FF'/%3E%3Ccircle cx='12' cy='12' r='5.5' fill='white'/%3E%3Ccircle cx='12' cy='12' r='5.5' fill='%23E8F0FE'/%3E%3C/svg%3E">
+      <div class="dock-indicator"></div>
+    </div>
+    <div class="dock-item" data-app="notes" title="Notes" onclick="openApp('notes')">
+      <img class="dock-icon" src="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='3' y='3' width='18' height='18' rx='2' fill='%23F7DC6F'/%3E%3Crect x='6' y='7' width='12' height='1.5' rx='.5' fill='%23B7950B'/%3E%3Crect x='6' y='10' width='10' height='1.5' rx='.5' fill='%23B7950B'/%3E%3Crect x='6' y='13' width='8' height='1.5' rx='.5' fill='%23B7950B'/%3E%3C/svg%3E">
+      <div class="dock-indicator"></div>
+    </div>
+    <div class="dock-item" data-app="calculator" title="Calculator" onclick="openApp('calculator')">
+      <img class="dock-icon" src="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%23505050'/%3E%3Crect x='5' y='5' width='14' height='3' rx='1' fill='%23333'/%3E%3C/svg%3E">
+      <div class="dock-indicator"></div>
+    </div>
+    <div class="dock-item" data-app="terminal" title="Terminal" onclick="openApp('terminal')">
+      <img class="dock-icon" src="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='3' y='4' width='18' height='16' rx='2' fill='%231E1E1E'/%3E%3Crect x='3' y='4' width='18' height='3' rx='2' fill='%232D2D2D'/%3E%3C/svg%3E">
+      <div class="dock-indicator"></div>
+    </div>
+    <div class="dock-item" data-app="music" title="Music" onclick="openApp('music')">
+      <img class="dock-icon" src="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='12' cy='12' r='9' fill='url(%23mg)'/%3E%3Cdefs%3E%3ClinearGradient id='mg'%3E%3Cstop offset='0' stop-color='%23FC3C44'/%3E%3Cstop offset='1' stop-color='%23FF2D55'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E">
+      <div class="dock-indicator"></div>
+    </div>
+    <div class="dock-item" data-app="settings" title="Settings" onclick="openApp('settings')">
+      <img class="dock-icon" src="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='12' cy='12' r='9' fill='%238E8E93'/%3E%3Ccircle cx='12' cy='12' r='4' fill='white'/%3E%3Ccircle cx='12' cy='4' r='2' fill='%238E8E93'/%3E%3Ccircle cx='12' cy='20' r='2' fill='%238E8E93'/%3E%3Ccircle cx='4' cy='12' r='2' fill='%238E8E93'/%3E%3Ccircle cx='20' cy='12' r='2' fill='%238E8E93'/%3E%3C/svg%3E">
+      <div class="dock-indicator"></div>
+    </div>
+    <div class="dock-item" data-app="calendar" title="Calendar" onclick="openApp('calendar')">
+      <img class="dock-icon" src="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' fill='white' stroke='%23FF3B30' stroke-width='1.5'/%3E%3Crect x='3' y='4' width='18' height='5' rx='2' fill='%23FF3B30'/%3E%3C/svg%3E">
+      <div class="dock-indicator"></div>
+    </div>
+    <div class="dock-item" data-app="weather" title="Weather" onclick="openApp('weather')">
+      <img class="dock-icon" src="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='15' cy='16' r='5' fill='%23FCDC4D'/%3E%3Ccircle cx='7' cy='10' r='4' fill='white'/%3E%3Ccircle cx='10' cy='7' r='4.5' fill='white'/%3E%3C/svg%3E">
+      <div class="dock-indicator"></div>
+    </div>
+    <div class="dock-separator"></div>
+    <div class="dock-item" data-app="launchpad" title="Launchpad" onclick="toggleLaunchpad()">
+      <img class="dock-icon" src="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='4' y='4' width='3' height='3' rx='1' fill='white'/%3E%3Crect x='10' y='4' width='3' height='3' rx='1' fill='white'/%3E%3Crect x='16' y='4' width='3' height='3' rx='1' fill='white'/%3E%3Crect x='4' y='10' width='3' height='3' rx='1' fill='white'/%3E%3Crect x='10' y='10' width='3' height='3' rx='1' fill='white'/%3E%3Crect x='16' y='10' width='3' height='3' rx='1' fill='white'/%3E%3Crect x='4' y='16' width='3' height='3' rx='1' fill='white'/%3E%3Crect x='10' y='16' width='3' height='3' rx='1' fill='white'/%3E%3Crect x='16' y='16' width='3' height='3' rx='1' fill='white'/%3E%3C/svg%3E">
+    </div>
+    <div class="dock-item dock-trash" data-app="trash" title="Trash">
+      <img class="dock-icon" src="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%238E8E93' d='M9 3h6l1 2h5v2H3V5h5l1-2zm-5 6h16l-1.3 11.1c-.13 1.1-1.06 1.9-2.17 1.9H7.47c-1.11 0-2.04-.8-2.17-1.9L4 9z'/%3E%3C/svg%3E">
+    </div>
+  </div>
+</div>
+
+<!-- ========== APPLE MENU DROPDOWN ========== -->
+<div id="apple-menu" class="menu-dropdown">
+  <div class="menu-item">About This Mac</div>
+  <div class="menu-separator"></div>
+  <div class="menu-item">System Settings...</div>
+  <div class="menu-item">App Store...</div>
+  <div class="menu-separator"></div>
+  <div class="menu-item">Recent Items</div>
+  <div class="menu-separator"></div>
+  <div class="menu-item">Force Quit...</div>
+  <div class="menu-separator"></div>
+  <div class="menu-item">Sleep</div>
+  <div class="menu-item">Restart...</div>
+  <div class="menu-item">Shut Down...</div>
+  <div class="menu-separator"></div>
+  <div class="menu-item">Lock Screen</div>
+  <div class="menu-item">Log Out...</div>
+</div>
+
+<!-- ========== MENU BAR DROPDOWNS ========== -->
+<div id="menu-file" class="menu-dropdown">
+  <div class="menu-item" data-shortcut="⌘N">New Finder Window</div>
+  <div class="menu-item" data-shortcut="⌘F">New Folder</div>
+  <div class="menu-item" data-shortcut="⌘⇧N">New Smart Folder</div>
+  <div class="menu-separator"></div>
+  <div class="menu-item" data-shortcut="⌘O">Open</div>
+  <div class="menu-item" data-shortcut="⌘W">Close Window</div>
+  <div class="menu-separator"></div>
+  <div class="menu-item">Get Info</div>
+  <div class="menu-item">Rename</div>
+  <div class="menu-separator"></div>
+  <div class="menu-item" data-shortcut="⌘D">Duplicate</div>
+  <div class="menu-item" data-shortcut="⌘⌫">Move to Trash</div>
+  <div class="menu-separator"></div>
+  <div class="menu-item" data-shortcut="⌘E">Eject</div>
+  <div class="menu-item">Find</div>
+</div>
+
+<!-- ========== CONTEXT MENU ========== -->
+<div id="context-menu" class="menu-dropdown">
+  <div class="menu-item">New Folder</div>
+  <div class="menu-item">New File</div>
+  <div class="menu-separator"></div>
+  <div class="menu-item">Get Info</div>
+  <div class="menu-item">Rename</div>
+  <div class="menu-separator"></div>
+  <div class="menu-item">Copy</div>
+  <div class="menu-item">Paste</div>
+  <div class="menu-separator"></div>
+  <div class="menu-item">Change Wallpaper...</div>
+  <div class="menu-item">Use Stacks</div>
+  <div class="menu-item">Show View Options</div>
+</div>
+
+<!-- ========== LAUNCHPAD ========== -->
+<div id="launchpad">
+  <div class="launchpad-content">
+    <div class="launchpad-search">
+      <svg viewBox="0 0 24 24" width="14" height="14"><circle cx="11" cy="11" r="6" fill="none" stroke="#999" stroke-width="2"/><line x1="16" y1="16" x2="21" y2="21" stroke="#999" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="text" placeholder="Search" id="launchpad-search-input">
+    </div>
+    <div class="launchpad-grid">
+      <div class="launchpad-app" onclick="closeLaunchpad(); openApp('finder')">
+        <img class="dock-icon" src="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%235B9EF5' d='M2 5v14c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2h-8l-2-2H4c-1.1 0-2 .9-2 2z'/%3E%3Cpath fill='%23A8C8FA' d='M2 9h20v9c0 .55-.45 1-1 1H3c-.55 0-1-.45-1-1V9z'/%3E%3C/svg%3E">
+        <span>Finder</span>
+      </div>
+      <div class="launchpad-app" onclick="closeLaunchpad(); openApp('safari')">
+        <img class="dock-icon" src="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='12' cy='12' r='9' fill='%230066FF'/%3E%3Ccircle cx='12' cy='12' r='5.5' fill='white'/%3E%3C/svg%3E">
+        <span>Safari</span>
+      </div>
+      <div class="launchpad-app" onclick="closeLaunchpad(); openApp('notes')">
+        <img class="dock-icon" src="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='3' y='3' width='18' height='18' rx='2' fill='%23F7DC6F'/%3E%3C/svg%3E">
+        <span>Notes</span>
+      </div>
+      <div class="launchpad-app" onclick="closeLaunchpad(); openApp('calculator')">
+        <img class="dock-icon" src="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%23505050'/%3E%3C/svg%3E">
+        <span>Calculator</span>
+      </div>
+      <div class="launchpad-app" onclick="closeLaunchpad(); openApp('terminal')">
+        <img class="dock-icon" src="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='3' y='4' width='18' height='16' rx='2' fill='%231E1E1E'/%3E%3C/svg%3E">
+        <span>Terminal</span>
+      </div>
+      <div class="launchpad-app" onclick="closeLaunchpad(); openApp('music')">
+        <img class="dock-icon" src="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='12' cy='12' r='9' fill='%23FC3C44'/%3E%3C/svg%3E">
+        <span>Music</span>
+      </div>
+      <div class="launchpad-app" onclick="closeLaunchpad(); openApp('settings')">
+        <img class="dock-icon" src="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='12' cy='12' r='9' fill='%238E8E93'/%3E%3C/svg%3E">
+        <span>Settings</span>
+      </div>
+      <div class="launchpad-app" onclick="closeLaunchpad(); openApp('calendar')">
+        <img class="dock-icon" src="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' fill='white' stroke='%23FF3B30' stroke-width='1.5'/%3E%3C/svg%3E">
+        <span>Calendar</span>
+      </div>
+      <div class="launchpad-app" onclick="closeLaunchpad(); openApp('weather')">
+        <img class="dock-icon" src="data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='15' cy='16' r='5' fill='%23FCDC4D'/%3E%3C/svg%3E">
+        <span>Weather</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== NOTIFICATION CENTER ========== -->
+<div id="notification-center">
+  <div class="nc-header">
+    <h3>Notifications</h3>
+    <button class="nc-close" onclick="toggleNotificationCenter()">✕</button>
+  </div>
+  <div class="nc-date">Today</div>
+  <div class="nc-notification">
+    <div class="nc-app-icon"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9" fill="#007AFF"/></svg></div>
+    <div>
+      <div class="nc-app-name">Safari</div>
+      <div class="nc-text">Download complete</div>
+      <div class="nc-time">Just now</div>
+    </div>
+  </div>
+  <div class="nc-notification">
+    <div class="nc-app-icon"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="3" width="18" height="18" rx="2" fill="#34C759"/></svg></div>
+    <div>
+      <div class="nc-app-name">Messages</div>
+      <div class="nc-text">John: See you tomorrow!</div>
+      <div class="nc-time">3m ago</div>
+    </div>
+  </div>
+  <div class="nc-date">Yesterday</div>
+  <div class="nc-notification">
+    <div class="nc-app-icon"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9" fill="#FF9500"/></svg></div>
+    <div>
+      <div class="nc-app-name">Reminders</div>
+      <div class="nc-text">Buy groceries</div>
+      <div class="nc-time">Yesterday</div>
+    </div>
+  </div>
+  <div class="nc-notification">
+    <div class="nc-app-icon"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="2" width="18" height="20" rx="2" fill="#5856D6"/></svg></div>
+    <div>
+      <div class="nc-app-name">Calendar</div>
+      <div class="nc-text">Meeting at 2:00 PM</div>
+      <div class="nc-time">Yesterday</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CONTROL CENTER ========== -->
+<div id="control-center-panel">
+  <div class="cc-header">
+    <h3>Control Center</h3>
+    <button class="cc-close" onclick="toggleControlCenter()">✕</button>
+  </div>
+  <div class="cc-row">
+    <div class="cc-tile">
+      <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#007AFF" d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C17.93 4.07 6.07 4.07 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-6-6l2 2c2.76-2.76 7.24-2.76 10 0l2-2C13.14 7.14 6.86 7.14 3 11z"/></svg>
+      <span>WiFi</span>
+      <small>Connected</small>
+    </div>
+    <div class="cc-tile">
+      <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#34C759" d="M7 13v-2h10v2H7zm-4 4v-2h18v2H3zm8-8V7h2v2h-2z"/></svg>
+      <span>Bluetooth</span>
+      <small>On</small>
+    </div>
+  </div>
+  <div class="cc-row">
+    <div class="cc-tile">
+      <svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="8" fill="#FFCC00"/></svg>
+      <span>Display</span>
+      <small>100%</small>
+    </div>
+    <div class="cc-tile">
+      <svg viewBox="0 0 24 24" width="28" height="28"><rect x="2" y="6" width="20" height="12" rx="2" fill="#8E8E93"/><rect x="4" y="8" width="16" height="8" rx="1" fill="#636366"/></svg>
+      <span>Sound</span>
+      <input type="range" class="cc-slider" min="0" max="100" value="75">
+    </div>
+  </div>
+  <div class="cc-section">
+    <div class="cc-toggle">
+      <span>Dark Mode</span>
+      <label class="switch"><input type="checkbox" id="darkmode-toggle"><span class="slider"></span></label>
+    </div>
+    <div class="cc-toggle">
+      <span>Do Not Disturb</span>
+      <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+    </div>
+    <div class="cc-toggle">
+      <span>AirDrop</span>
+      <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+    </div>
+  </div>
+</div>
+
+<!-- ========== OVERLAYS ========== -->
+<div id="overlay" onclick="closeAllOverlays()"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
